@@ -1,10 +1,12 @@
-plugins{id 'com.android.application' version '8.7.3'}
+plugins{id 'com.android.application' version '8.10.1'}
+def clave=System.getenv('RUMBO_CLAVE')
+def propia=clave&&file('../rumbo.p12').exists()
 android{
     namespace 'ar.rumbo.juegos'
-    compileSdk 35
+    compileSdk 36
     defaultConfig{
         minSdk 23
-        targetSdk 34
+        targetSdk 36
         versionCode((System.getenv('GITHUB_RUN_NUMBER')?:'1') as int)
         versionName "1.${versionCode}"
         resValue 'string','sitio',System.getenv('RUMBO_SITIO')?:'https://velazquezmarcoe.github.io/rumbo/'
@@ -14,7 +16,11 @@ android{
         arca{applicationId 'ar.rumbo.arca';resValue 'string','app_name','Rumbo al arca';resValue 'string','inicio','arca/'}
         viaje{applicationId 'ar.rumbo.viaje';resValue 'string','app_name','Rumbo y Propósito';resValue 'string','inicio','viaje/'}
     }
-    buildTypes{release{minifyEnabled false;signingConfig signingConfigs.debug}}
+    signingConfigs{
+        if(propia)rumbo{storeFile file('../rumbo.p12');storeType 'pkcs12';storePassword clave;keyAlias 'rumbo';keyPassword clave}
+    }
+    buildTypes{release{minifyEnabled false;signingConfig propia?signingConfigs.rumbo:signingConfigs.debug}}
+    bundle{language{enableSplit=false}}
     compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
     lint{checkReleaseBuilds false}
 }

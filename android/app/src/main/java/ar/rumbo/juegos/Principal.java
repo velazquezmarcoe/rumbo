@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -12,6 +13,7 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
@@ -20,6 +22,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -42,7 +45,7 @@ public class Principal extends Activity {
         super.onCreate(estado);
         sitio = Uri.parse(getString(R.string.sitio));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        boolean tele = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION;
+        final boolean tele = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION;
         if (tele) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         web = new WebView(this);
         web.setBackgroundColor(0xFF0B2A35);
@@ -72,6 +75,10 @@ public class Principal extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if (esNuestro(u) || "about".equals(u.getScheme())) return false;
+                if (tele) {
+                    Toast.makeText(Principal.this, "Escaneá el código con el celular para escribir.", Toast.LENGTH_LONG).show();
+                    return true;
+                }
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));
                 } catch (ActivityNotFoundException e) {
@@ -87,7 +94,16 @@ public class Principal extends Activity {
             }
             @Override public void onPageCommitVisible(WebView v, String url) { cargo = true; }
         });
-        setContentView(web);
+        FrameLayout marco = new FrameLayout(this);
+        marco.setBackgroundColor(0xFF0B2A35);
+        marco.addView(web);
+        // desde Android 15 la app ocupa toda la pantalla: se deja lugar para la hora, los gestos y el teclado
+        if (Build.VERSION.SDK_INT >= 35 && !tele) marco.setOnApplyWindowInsetsListener((v, i) -> {
+            Insets b = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(b.left, b.top, b.right, b.bottom);
+            return WindowInsets.CONSUMED;
+        });
+        setContentView(marco);
         web.loadUrl(inicio());
         web.postDelayed(() -> { if (!cargo) usarCopia(); }, 9000);
         web.requestFocus();

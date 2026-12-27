@@ -5,26 +5,12 @@ on:
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
 jobs:
-  publicar:
+  web:
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
-        id: c
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
-        with: {gradle-version: '8.11.1'}
-      - name: Armar las apps de Android
-        working-directory: android
-        env: {RUMBO_SITIO: '${{ steps.c.outputs.base_url }}/'}
-        run: |
-          python3 preparar.py
-          gradle --no-daemon assembleRelease
-          mkdir -p ../sitio/descargas
-          cp app/build/outputs/apk/arca/release/app-arca-release.apk ../sitio/descargas/rumbo-al-arca.apk
-          cp app/build/outputs/apk/viaje/release/app-viaje-release.apk ../sitio/descargas/rumbo-y-proposito.apk
       - uses: actions/upload-pages-artifact@v3
         with: {path: sitio}
       - uses: actions/deploy-pages@v4

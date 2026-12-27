@@ -5,3 +5,4 @@ android/.gradle/
 sitio/descargas/
 *.jks
 *.keystore
+*.p12
