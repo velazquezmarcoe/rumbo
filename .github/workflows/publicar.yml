@@ -10,6 +10,8 @@ jobs:
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v5
+      - run: python3 correo.py
+        env: {RUMBO_CORREO: '${{ vars.RUMBO_CORREO }}'}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: sitio}

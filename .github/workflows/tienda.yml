@@ -5,13 +5,13 @@ permissions: {contents: read}
 jobs:
   tienda:
     runs-on: ubuntu-latest
-    env: {RUMBO_CLAVE: '${{ secrets.RUMBO_CLAVE }}'}
+    env: {RUMBO_CLAVE: '${{ secrets.RUMBO_CLAVE }}', RUMBO_CORREO: '${{ vars.RUMBO_CORREO }}'}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
-      - run: pip install -q cryptography && cd android && python3 firma.py rumbo.p12 && python3 preparar.py && gradle --no-daemon -q bundleRelease && rm rumbo.p12
+      - run: pip install -q cryptography && python3 correo.py && cd android && python3 firma.py rumbo.p12 && python3 preparar.py && gradle --no-daemon -q bundleRelease && rm rumbo.p12
       - uses: actions/upload-artifact@v4
         with: {name: google-play, path: android/app/build/outputs/bundle/*/*.aab}
