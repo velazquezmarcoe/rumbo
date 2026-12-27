@@ -2,7 +2,8 @@
 (()=>{
 if(window.top!==window||!/^http/.test(location.protocol))return;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
-if(window.RumboApp)return;
+/* en la app de Android ya ocupa toda la pantalla */
+if(window.RumboApp){const s=document.createElement('style');s.textContent='[data-a=full]{display:none!important}';document.head.append(s);return}
 let ev=null,caja=null;const puesta=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const nombre=document.title,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1;
 const cerrar=()=>{if(caja){caja.remove();caja=null}removeEventListener('keydown',tecla,true);const f=document.querySelector('[data-f]');if(f)f.focus()};

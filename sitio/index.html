@@ -33,8 +33,8 @@ p,ol{margin:0}a{color:inherit}
 .via h2,.ins h2,.con h2{font-size:clamp(2rem,4.6vw,3rem)}.via img{display:block;width:min(100%,300px);height:auto;margin:auto}
 .ins .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 32px;margin-top:28px}
 .ins h3{font-size:1.45rem;margin-bottom:8px}.ins ol{padding-left:1.2em}.ins li+li{margin-top:4px}
-.ins .lead{margin-top:10px;max-width:38em}#dir{overflow-wrap:anywhere}
-#apk{margin-top:14px}#apk a{font-weight:800;color:#0b5a66}
+.ins .lead{margin-top:10px;max-width:38em}.dir{overflow-wrap:anywhere}
+#apk{margin-top:36px;display:grid;gap:14px;max-width:38em}#apk[hidden]{display:none}#apk h3{margin:0}
 .con{background:#f1e3c3}.con .in{display:grid;gap:16px}.con p{max-width:38em}.con .btn.a{background:var(--coral);color:#fff}
 footer{background:#0b2a35;color:#d5e6e8;font-size:.95rem}footer .in{padding-block:28px;display:grid;gap:8px}
 @media(max-width:720px){.via .in{grid-template-columns:minmax(0,1fr)}.via img{width:170px;margin:0;order:-1}.arc .btn,.via .btn{flex:1 1 auto}}
@@ -50,13 +50,15 @@ footer{background:#0b2a35;color:#d5e6e8;font-size:.95rem}footer .in{padding-bloc
 <div><h3>Celular o tablet Android</h3><ol><li>Abrí esta página en Chrome.</li><li>Tocá “Instalar” en el juego que quieras y confirmá.</li></ol></div>
 <div><h3>iPhone o iPad</h3><ol><li>Abrí esta página en Safari y entrá al juego.</li><li>Tocá Compartir y después “Agregar a inicio”.</li></ol></div>
 <div><h3>PC o notebook</h3><ol><li>Abrí el juego en Chrome o Edge.</li><li>Tocá el ícono de instalar en la barra de direcciones.</li></ol></div>
-<div><h3>Televisor</h3><ol><li>En el navegador de la tele, escribí esta dirección: <b id="dir"></b></li><li>Guardala en favoritos y jugá con las flechas del control.</li></ol><p id="apk" hidden>Para Google TV y Android TV también está la app: <a href="descargas/rumbo-al-arca.apk">Rumbo al arca</a> y <a href="descargas/rumbo-y-proposito.apk">Rumbo y Propósito</a>.</p></div>
-</div></div></section>
+<div><h3>Televisor</h3><ol><li>En el navegador de la tele, escribí esta dirección: <b class="dir"></b></li><li>Guardala en favoritos y jugá con las flechas del control.</li></ol></div>
+</div>
+<div id="apk" hidden><h3>La app para Google TV y Android TV</h3><ol><li>En la tele, instalá “Downloader by AFTVnews” desde Google Play.</li><li>En Ajustes de la tele, permitile a Downloader instalar aplicaciones desconocidas.</li><li>Abrilo, escribí <b class="dir"></b> y elegí el juego acá abajo.</li></ol><div class="acc"><a class="btn a" href="descargas/rumbo-al-arca.apk">Bajar Rumbo al arca</a><a class="btn a" href="descargas/rumbo-y-proposito.apk">Bajar Rumbo y Propósito</a></div><p>También sirven para un celular Android. Se actualizan solas cuando el juego cambia.</p></div>
+</div></section>
 <section class="con"><div class="in"><h2>Contame cómo les fue</h2><p>Soy Marco E. Velazquez, el autor. Los dos juegos están en prueba y me sirve saber qué momento les gustó, qué no funcionó o si alguna pregunta no coincide con tu Biblia.</p><div class="acc"><a class="btn a" href="https://wa.me/5493735529113?text=Hola%20Marco%2C%20prob%C3%A9%20los%20juegos%20y%20te%20cuento%3A%20" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div><p>Mi número es +54 9 3735 52-9113.</p></div></section>
 </main>
 <footer><div class="in"><p>Idea, dirección y textos: Marco E. Velazquez, con ayuda de inteligencia artificial.</p><p>Citas bíblicas: Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960; renovado © Sociedades Bíblicas Unidas, 1988. Nueva Traducción Viviente © Tyndale House Foundation, 2010. Traducción en Lenguaje Actual © Sociedades Bíblicas Unidas, 2000.</p><p>No pide cuenta ni datos. Los nombres y el avance quedan solo en tu aparato.</p></div></footer>
 <script>
-document.getElementById('dir').textContent=(location.host+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'');
+document.querySelectorAll('.dir').forEach(e=>{e.textContent=(location.host+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'')});
 fetch('descargas/rumbo-al-arca.apk',{method:'HEAD'}).then(r=>{if(r.ok&&!/html/.test(r.headers.get('content-type')||''))document.getElementById('apk').hidden=false}).catch(()=>{});
 if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
