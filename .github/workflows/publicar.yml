@@ -9,21 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: '${{ steps.p.outputs.page_url }}'}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
         id: c
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
       - name: Armar las apps de Android
         working-directory: android
-        env:
-          RUMBO_LLAVE: ${{ secrets.RUMBO_LLAVE }}
-          RUMBO_CLAVE: ${{ secrets.RUMBO_CLAVE }}
+        env: {RUMBO_SITIO: '${{ steps.c.outputs.base_url }}/'}
         run: |
-          python3 preparar.py '${{ steps.c.outputs.base_url }}'
-          if [ -n "$RUMBO_LLAVE" ]; then echo "$RUMBO_LLAVE" | base64 -d > rumbo.jks; else unset RUMBO_CLAVE; fi
+          python3 preparar.py
           gradle --no-daemon assembleRelease
           mkdir -p ../sitio/descargas
           cp app/build/outputs/apk/arca/release/app-arca-release.apk ../sitio/descargas/rumbo-al-arca.apk

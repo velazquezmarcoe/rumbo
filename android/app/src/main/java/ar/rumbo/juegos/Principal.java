@@ -14,6 +14,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -25,19 +26,21 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Collections;
 
-/** Muestra el juego, que viaja completo adentro de la app: funciona sin internet. */
+/** Muestra el juego publicado en la web, así se actualiza solo. Si la primera vez no hay internet, usa la copia que viaja en la app. */
 public class Principal extends Activity {
-    /** Dominio que Google reserva para los archivos propios de una app: nunca sale a internet. */
-    private static final String CASA = "appassets.androidplatform.net";
     /** El botón Atrás se comporta como en la web. Devuelve true cuando ya está en la portada y hay que salir. */
     private static final String ATRAS = "(function(){var d=document,t=d.getElementById('tv');"
         + "if(t&&!t.hidden&&t.contentDocument)d=t.contentDocument;var m=d.getElementById('md');"
         + "if(d===document&&(!m||m.hidden)&&/^(home|wel)$/.test(d.body.dataset.v))return true;"
         + "d.dispatchEvent(new d.defaultView.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));return false})()";
     private WebView web;
+    private Uri sitio;
+    private volatile boolean copia;
+    private boolean cargo;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        sitio = Uri.parse(getString(R.string.sitio));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         boolean tele = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION;
         if (tele) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -57,8 +60,9 @@ public class Principal extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if (!CASA.equals(u.getHost())) return null;
-                String p = u.getPath() == null || u.getPath().endsWith("/") ? u.getPath() + "index.html" : u.getPath();
+                if (!copia || !esNuestro(u)) return null;
+                String p = "/" + u.getPath().substring(sitio.getPath().length());
+                if (p.endsWith("/")) p += "index.html";
                 try {
                     return new WebResourceResponse(tipo(p), "utf-8", getAssets().open("www" + p));
                 } catch (IOException e) {
@@ -67,7 +71,7 @@ public class Principal extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if (CASA.equals(u.getHost()) || "about".equals(u.getScheme())) return false;
+                if (esNuestro(u) || "about".equals(u.getScheme())) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));
                 } catch (ActivityNotFoundException e) {
@@ -75,10 +79,31 @@ public class Principal extends Activity {
                 }
                 return true;
             }
+            @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (r.isForMainFrame()) usarCopia();
+            }
+            @Override public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
+                if (r.isForMainFrame()) usarCopia();
+            }
+            @Override public void onPageCommitVisible(WebView v, String url) { cargo = true; }
         });
         setContentView(web);
-        web.loadUrl("https://" + CASA + getString(R.string.inicio));
+        web.loadUrl(inicio());
+        web.postDelayed(() -> { if (!cargo) usarCopia(); }, 9000);
         web.requestFocus();
+    }
+
+    private String inicio() { return sitio + getString(R.string.inicio); }
+
+    private boolean esNuestro(Uri u) {
+        return "https".equals(u.getScheme()) && sitio.getHost().equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith(sitio.getPath());
+    }
+
+    /** Misma dirección, pero con los archivos de la app: el avance guardado es el mismo. */
+    private void usarCopia() {
+        if (copia) return;
+        copia = true;
+        web.loadUrl(inicio());
     }
 
     private static String tipo(String p) {

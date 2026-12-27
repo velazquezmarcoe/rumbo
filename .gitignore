@@ -2,5 +2,6 @@ android/app/src/main/assets/
 android/app/src/*/res/drawable-nodpi/
 android/**/build/
 android/.gradle/
-*.jks
 sitio/descargas/
+*.jks
+*.keystore

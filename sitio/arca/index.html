@@ -13,7 +13,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rumbo al arca">
-<script src="../config.js"></script>
 <style>
 :root{color-scheme:light;--ink:#15323b;--sky:#0d6673;--sky2:#4fb8ae;--sun:#ffd23f;--coral:#e8502f;--ok:#2f8f3f;--white:#fff;--sh:30vh}
 *{box-sizing:border-box;min-width:0}
@@ -332,7 +331,7 @@ const answer=o=>{const z=actual();if(!z||z.pick!==null)return;clearInterval(tick
 
 /* ---------- contacto con el autor y testimonios: se piden después de varias partidas, los escribe la familia y los manda ella misma ----------
    WA: número de quien los recibe, con código de país y sin signos. Vacío = cada persona elige el contacto. */
-const WA='5493735529113',SITIO=window.RUMBO_ARCA||location.origin+location.pathname.replace(/index\.html$/,'');
+const WA='5493735529113',SITIO=location.origin+location.pathname.replace(/index\.html$/,'');
 const US=()=>Object.assign({n:0,dias:[],prox:0,no:0,listo:0},load('arca-uso',{}));
 const uso=()=>{const u=US(),d=new Date().toLocaleDateString('sv');u.n++;if(!u.dias.includes(d))u.dias=u.dias.concat(d).slice(-60);save('arca-uso',u)};
 /* recién a las tres partidas en dos días distintos, o a las cinco; si dicen que no, espera cinco más y pregunta una sola vez más */
