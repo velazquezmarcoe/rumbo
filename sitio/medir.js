@@ -6,7 +6,7 @@ const crear=()=>{
  const cod=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return[...a].map(x=>'0123456789abcdefghijklmnopqrstuv'[x&31]).join('')};
  const ua=navigator.userAgent,disp=/\bTV\b|BRAVIA|AFT[A-Z]|GoogleTV|SmartTV|SMART-TV|Tizen|Web0S|CrKey/i.test(ua)?'tv':/iPad|Tablet/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1||/Android/.test(ua)&&!/Mobile/.test(ua)?'tab':/Mobi|iPhone|Android/i.test(ua)?'cel':'pc';
  let en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
- const mide=()=>!!PANEL&&!get('rumbo-nomedir',0)&&!navigator.globalPrivacyControl;
+ const mide=()=>!!PANEL&&!self.PRUEBA&&!get('rumbo-nomedir',0)&&!navigator.globalPrivacyControl;
  const yo=()=>{let u=get('rumbo-id','');if(!/^[a-z0-9]{20}$/.test(u)){u=cod();put('rumbo-id',u)}return u};
  /* una sesión sigue si vuelven antes de media hora, también al pasar de un juego al otro */
  const ses=()=>{const n=Date.now();if(!S)S=get('rumbo-ses',null);if(!S||!S.l||!(n-S.ult<18e5)||S.ult>n+6e4){if(S&&S.l&&S.f)put('rumbo-pend',get('rumbo-pend',[]).concat(S).slice(-20));S={s:cod(),ini:n,ult:n,seg:0,l:{},c:[],f:1}}return S};
