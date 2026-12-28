@@ -1,6 +1,6 @@
 # Rumbo
 
-App creada por velazquezmarcoe con asistencia de IA.
+Autor: MarcoV.
 
 Dos juegos gratis para compartir la Biblia en familia o con amigos. Autor: Marco E. Velazquez.
 

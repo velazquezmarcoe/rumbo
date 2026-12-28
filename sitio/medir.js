@@ -23,7 +23,7 @@ const crear=()=>{
  const vista=()=>{if(document.visibilityState==='hidden'){paso();ver=false;manda()}else{ver=true;ant=Date.now();toca();buzon()}};
  if(PANEL){document.addEventListener('visibilitychange',vista);addEventListener('pagehide',()=>{if(ver){paso();ver=false;manda()}});addEventListener('pageshow',()=>{ver=document.visibilityState!=='hidden'});addEventListener('online',()=>{buzon();manda()});
   setInterval(paso,5000);setInterval(manda,45000);setTimeout(()=>{if(mide())ses();manda();buzon()},1200)}
- return{doc:[],disp,toca,lugar(k){if(k===en)return;paso();en=k},borrador:{m:0,txt:'',pub:0,firma:''},
+ return{ver:{"arca":"1.8","viaje":"1.7"},disp,toca,lugar(k){if(k===en)return;paso();en=k},borrador:{m:0,txt:'',pub:0,firma:''},
   escribe(o){const c={id:cod(),en,disp,...o,t:Date.now()};put('rumbo-buzon',get('rumbo-buzon',[]).concat(c).slice(-20));const L=()=>get('rumbo-buzon',[]).some(x=>x.id===c.id);return Promise.race([buzon().then(()=>L()?buzon():1),new Promise(s=>setTimeout(s,7000))]).then(()=>!L())},
   medir(v){if(v===undefined)return!get('rumbo-nomedir',0);put('rumbo-nomedir',v?0:1);if(!v)try{['rumbo-id','rumbo-ses','rumbo-pend'].forEach(k=>localStorage.removeItem(k));S=null}catch(e){}}}};
 /* la trivia abierta adentro del viaje usa la misma cuenta */
