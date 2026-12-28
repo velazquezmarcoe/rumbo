@@ -1,6 +1,6 @@
 /* Visitas y comentarios. Cuenta aparatos con un código al azar, sin nombres ni ubicación, y manda los comentarios al panel de Marco.
    PANEL: dirección del servicio. Vacía = no se mide nada y los comentarios salen por WhatsApp. */
-(()=>{const PANEL='',WA='5493735529113';
+(()=>{const PANEL='https://rumbo-panel.velazquez-marcoe.workers.dev',WA='5493735529113';
 const crear=()=>{
  const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const cod=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return[...a].map(x=>'0123456789abcdefghijklmnopqrstuv'[x&31]).join('')};
