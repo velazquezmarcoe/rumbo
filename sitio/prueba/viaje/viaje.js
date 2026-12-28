@@ -32,7 +32,7 @@ VJ.lamina=async(S,col,ini)=>{const W=1600,H=1130,c=document.createElement('canva
  const t=(s,x,y,z,q,al,mx)=>{g.fillStyle=q||N;g.textAlign=al||'left';let k=z;do{g.font=`800 ${k}px ${F}`;k-=1}while(mx&&g.measureText(s).width>mx&&k>12);g.fillText(s,x,y)};
  g.fillStyle='#f6ead0';g.fillRect(0,0,W,H);g.strokeStyle=N;g.lineWidth=14;g.strokeRect(26,26,W-52,H-52);g.lineWidth=3;g.strokeRect(46,46,W-92,H-92);
  const D=S.done.length,todo=D>20,[es,ro,...is]=await Promise.all([img(ART[21],380),img(ICO.rosa,130),...LIBRO.map(x=>S.done.includes(x.n)?img(x.n===21?ICO.faro:ART[x.n],70):null)]);
- if(ro)g.drawImage(ro,84,76,124,124);t('Rumbo y Propósito',232,136,66);t(todo?'Navegamos juntos los 21 días y llegamos a puerto':D?`Ya visitamos ${D} de 21 islas, y seguimos navegando`:'Nuestro viaje está por empezar',234,184,32,'#a03d20',null,1020);if(S.fin)t(S.fin,W-88,128,28,N,'right');
+ if(ro)g.drawImage(ro,84,76,124,124);t('Rumbo y Propósito',232,136,66);t(todo?'Viajamos juntos los 21 días y llegamos a puerto':D?`Ya visitamos ${D} de 21 paradas, y seguimos viaje`:'Nuestro viaje está por empezar',234,184,32,'#a03d20',null,1020);if(S.fin)t(S.fin,W-88,128,28,N,'right');
  if(es)g.drawImage(es,96,232,360,360);S.word.forEach((x,i)=>t(x,276,634+i*42,34,'#a03d20','center',400));
  t('Nuestra familia se compromete a:',510,272,36,N,null,1000);PACTO.forEach((p,i)=>{g.fillStyle='#c4512f';g.beginPath();g.arc(522,312+i*46,7,0,7);g.fill();t(p[0],544,322+i*46,31)});
  let y=572;if(S.rules.length){t('Nuestras reglas de pantallas',510,y,29,'#a03d20');S.rules.forEach((r,i)=>t(r,544,y+40+i*37,26,N,null,960));y+=40+S.rules.length*37}
