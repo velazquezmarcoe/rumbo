@@ -5,9 +5,12 @@
 <title>Rumbo y Propósito</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rumbo y Propósito"><meta property="og:title" content="Rumbo y Propósito"><meta property="og:description" content="Un viaje de 21 días para hacer en familia: historias de la Biblia, juegos y charlas. Gratis."><meta property="og:url" content="https://velazquezmarcoe.github.io/rumbo/viaje/"><meta property="og:image" content="https://velazquezmarcoe.github.io/rumbo/iconos/og-viaje.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script src="../contacto.js"></script>
 <script src="../medir.js"></script>
 <script src="../mando.js"></script>
+<script src="../compartir.js"></script>
+<script src="../instalar.js"></script>
 <link rel="manifest" href="app.webmanifest">
 <meta name="theme-color" content="#143a54">
 <link rel="icon" type="image/png" sizes="192x192" href="../iconos/rumbo-192.png">
@@ -54,13 +57,14 @@ button:disabled{opacity:.45;cursor:default}
 .nd u{position:absolute;right:-.4rem;top:-.35rem;min-width:1.5rem;height:1.5rem;border-radius:1rem;background:var(--ink);color:#fff;text-decoration:none;font:800 .95rem/1.5rem "Baloo 2",sans-serif;text-align:center}
 .nd.ok u{background:#3f7a35}.nd.cur i{box-shadow:0 .28rem 0 #7c8a3c,0 0 0 .3rem var(--terra)}
 .nd.pto i{background:none;box-shadow:none;padding:0;width:4.7rem;height:4.7rem;margin-top:-.9rem}.nd.pto b{margin-top:0}.luz{transform-origin:100px 30px;animation:luz 3.6s ease-in-out infinite}@keyframes luz{50%{opacity:.15}}
-#boat{position:absolute;left:0;top:0;width:3.7rem;pointer-events:none}#boat svg{display:block;width:100%;animation:bob 2.2s ease-in-out infinite alternate}@keyframes bob{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-5%)}}
+#boat{position:absolute;left:0;top:0;width:3.7rem;cursor:pointer;-webkit-tap-highlight-color:transparent}#mi #boat.oca svg{animation:olea .8s ease-in-out 2}@keyframes olea{0%,100%{transform:none}25%{transform:rotate(-14deg) translateY(-9%)}75%{transform:rotate(12deg) translateY(4%)}}#boat svg{display:block;width:100%;animation:bob 2.2s ease-in-out infinite alternate}@keyframes bob{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-5%)}}
 .p .nd{width:5.6rem}.p .nd i{width:2.5rem;height:2.5rem;padding:.3rem}.p .nd.pto i{width:3.2rem;height:3.2rem;margin-top:-.5rem}.p .nd b{font-size:.85rem;margin-top:.26rem}.p .nd u{font-size:.8rem;min-width:1.25rem;height:1.25rem;line-height:1.25rem}.p .home h1{font-size:1.9rem}.p .tit>svg{width:3rem;height:3rem}.p #boat{width:2.5rem}
 .p .home .btn{font-size:.95rem;padding:.3rem .7rem}
 /* portada del día */
 .day{display:grid;grid-template-columns:minmax(0,1fr) 12.5rem;gap:1.1rem 1.6rem;margin:auto 0;align-items:center}
 .day h1{font-size:2.9rem;margin:0 0 .4rem}.day p{font-size:1.3rem}.big svg{display:block;width:100%}
 .abo{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem;background:#e2e6cf;color:var(--ink);text-align:left;padding:.5rem .9rem;margin:.8rem 0 0;font-size:1.2rem;line-height:1.25;min-height:48px}.abo u{font-weight:800;flex:none}.chip.inv{background:#143a54;color:#fff}.box .opt{margin:0}.opt.d2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.p .home>.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.p .home>.row .btn{padding:.2rem .15rem;font-size:1rem;line-height:1.1;min-height:44px}
 .chip{background:#d9e5da;color:var(--ink);font-weight:800;font-size:1.05rem;padding:.3rem .8rem;min-height:40px}.chip.on{background:var(--olive);color:#fff;background:#56632a}
 .opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:.8rem}.day .opt{grid-column:1/-1;margin:0}.day .opt button{padding:.7rem 1rem;font-size:1.6rem;min-height:6rem}.day .opt small{font-size:1.1rem;margin-top:.2rem}
 .opt button{background:#fff;color:var(--ink);text-align:left;padding:.35rem .75rem;font:700 1.2rem/1.12 "Baloo 2",sans-serif;min-height:3.1rem}
@@ -152,6 +156,5 @@ button:disabled{opacity:.45;cursor:default}
 <script src="juegos.js"></script>
 <script src="viaje.js"></script>
 <script src="app.js"></script>
-<script src="../instalar.js"></script>
 </body>
 </html>

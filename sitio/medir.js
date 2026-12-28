@@ -5,13 +5,13 @@ const crear=()=>{
  const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const cod=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return[...a].map(x=>'0123456789abcdefghijklmnopqrstuv'[x&31]).join('')};
  const ua=navigator.userAgent,disp=/\bTV\b|BRAVIA|AFT[A-Z]|GoogleTV|SmartTV|SMART-TV|Tizen|Web0S|CrKey/i.test(ua)?'tv':/iPad|Tablet/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1||/Android/.test(ua)&&!/Mobile/.test(ua)?'tab':/Mobi|iPhone|Android/i.test(ua)?'cel':'pc';
- let en='web:inicio',S=null,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
+ let en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
  const mide=()=>!!PANEL&&!get('rumbo-nomedir',0)&&!navigator.globalPrivacyControl;
  const yo=()=>{let u=get('rumbo-id','');if(!/^[a-z0-9]{20}$/.test(u)){u=cod();put('rumbo-id',u)}return u};
  /* una sesión sigue si vuelven antes de media hora, también al pasar de un juego al otro */
  const ses=()=>{const n=Date.now();if(!S)S=get('rumbo-ses',null);if(!S||!S.l||!(n-S.ult<18e5)||S.ult>n+6e4){if(S&&S.l&&S.f)put('rumbo-pend',get('rumbo-pend',[]).concat(S).slice(-20));S={s:cod(),ini:n,ult:n,seg:0,l:{},c:[],f:1}}return S};
- const paso=()=>{const n=Date.now(),d=Math.min((n-ant)/1000,20);ant=n;if(!ver||n-toque>6e5||!mide())return;const s=ses();s.seg+=d;s.l[en]=(s.l[en]||0)+d;if(!s.c.includes(en))s.c.push(en);s.ult=n;s.f=1;put('rumbo-ses',s)};
- const paq=s=>{const n=Date.now(),l={};s.c.forEach(k=>{if(s.l[k]>=1)l[k]=Math.round(s.l[k])});return JSON.stringify({u:yo(),s:s.s,en:s.en||en,disp,seg:Math.round(s.seg),hi:Math.round((n-s.ini)/1000),hu:Math.round((n-s.ult)/1000),l})};
+ const paso=()=>{const n=Date.now(),d=Math.min((n-ant)/1000,20);ant=n;if(!ver||n-toque>6e5||!mide())return;const s=ses();s.seg+=d;s.l[en]=(s.l[en]||0)+d;if(!s.c.includes(en))s.c.push(en);if(cels){const a=en.split(':')[0],m=s.m=s.m||{},x=m[a]=m[a]||[0,0];x[0]=Math.max(x[0],cels);x[1]+=d}s.ult=n;s.f=1;put('rumbo-ses',s)};
+ const paq=s=>{const n=Date.now(),l={};s.c.forEach(k=>{if(s.l[k]>=1)l[k]=Math.round(s.l[k])});return JSON.stringify({u:yo(),s:s.s,en:s.en||en,disp,seg:Math.round(s.seg),hi:Math.round((n-s.ini)/1000),hu:Math.round((n-s.ult)/1000),l,...(s.m?{m:Object.fromEntries(Object.entries(s.m).map(([k,v])=>[k,[v[0],Math.round(v[1])]]))}:{})})};
  const post=(p,b)=>fetch(PANEL+p,{method:'POST',body:b,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
  const manda=()=>{if(!mide()||navigator.onLine===false)return;const s=ses();if(!s.f)return;s.en=en;const c=s.c;s.c=[];s.f=0;put('rumbo-ses',s);
   post('/t',paq({...s,c})).then(r=>{if(!r.ok&&r.status!==400)throw 0;viejas()}).catch(()=>{s.f=1;s.c=[...new Set(s.c.concat(c))];put('rumbo-ses',s)})};
@@ -23,7 +23,7 @@ const crear=()=>{
  const vista=()=>{if(document.visibilityState==='hidden'){paso();ver=false;manda()}else{ver=true;ant=Date.now();toca();buzon()}};
  if(PANEL){document.addEventListener('visibilitychange',vista);addEventListener('pagehide',()=>{if(ver){paso();ver=false;manda()}});addEventListener('pageshow',()=>{ver=document.visibilityState!=='hidden'});addEventListener('online',()=>{buzon();manda()});
   setInterval(paso,5000);setInterval(manda,45000);setTimeout(()=>{if(mide())ses();manda();buzon()},1200)}
- return{ver:{"arca":"1.9","viaje":"1.8"},disp,toca,lugar(k){if(k===en)return;paso();en=k},borrador:{m:0,txt:'',pub:0,firma:''},
+ return{ver:{"arca":"2.0","viaje":"1.9"},disp,toca,celus(n){if(n===cels)return;paso();cels=n},lugar(k){if(k===en)return;paso();en=k},borrador:{m:0,txt:'',pub:0,firma:''},
   escribe(o){const c={id:cod(),en,disp,...o,t:Date.now()};put('rumbo-buzon',get('rumbo-buzon',[]).concat(c).slice(-20));const L=()=>get('rumbo-buzon',[]).some(x=>x.id===c.id);return Promise.race([buzon().then(()=>L()?buzon():1),new Promise(s=>setTimeout(s,7000))]).then(()=>!L())},
   medir(v){if(v===undefined)return!get('rumbo-nomedir',0);put('rumbo-nomedir',v?0:1);if(!v)try{['rumbo-id','rumbo-ses','rumbo-pend'].forEach(k=>localStorage.removeItem(k));S=null}catch(e){}}}};
 /* la trivia abierta adentro del viaje usa la misma cuenta */

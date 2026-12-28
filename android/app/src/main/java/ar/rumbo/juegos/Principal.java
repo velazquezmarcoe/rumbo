@@ -142,6 +142,10 @@ public class Principal extends Activity {
 
     /** Lo único que el juego le puede pedir a la app: guardar la imagen del recuerdo. */
     private class Puente {
+        @JavascriptInterface public void compartir(String titulo, String texto) {
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, titulo).putExtra(Intent.EXTRA_TEXT, texto);
+            runOnUiThread(() -> startActivity(Intent.createChooser(i, titulo)));
+        }
         @JavascriptInterface public void guardar(String datos) {
             boolean ok = false;
             if (Build.VERSION.SDK_INT >= 29 && datos.startsWith("data:image/png;base64,")) {
