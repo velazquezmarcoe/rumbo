@@ -29,7 +29,7 @@ p,ol{margin:0}a{color:inherit}
 .arc h1{font-size:clamp(2.6rem,7vw,4.6rem)}
 .arc .txt,.via .txt{display:grid;gap:18px;max-width:36em}
 .arc svg{display:block;width:min(100%,900px);margin:28px auto 0;overflow:visible}
-nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin:-16px 0 26px}nav a{padding:10px 0;font-weight:800;text-underline-offset:5px}.cre{font-size:1rem}.otro a{font-weight:800}
+.cmf .btn{border:0;font-family:inherit;cursor:pointer}.cmf{max-width:40rem;margin-block:18px}nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin:-16px 0 26px}nav a{padding:10px 0;font-weight:800;text-underline-offset:5px}.cre{font-size:1rem}.otro a{font-weight:800}
 .via{background:var(--navy)}.via .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .via h2,.ins h2,.con h2{font-size:clamp(2rem,4.6vw,3rem)}.via img{display:block;width:min(100%,300px);height:auto;margin:auto}
 .ins .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 32px;margin-top:28px}
@@ -54,11 +54,13 @@ footer{background:#0b2a35;color:#d5e6e8;font-size:.95rem}footer .in{padding-bloc
 <div><h3>Televisor</h3><ol><li>En el navegador de la tele, escribí esta dirección: <b class="dir"></b></li><li>Guardala en favoritos y jugá con las flechas del control.</li></ol><p>No hay que instalar nada. Pronto va a estar también en Google Play.</p></div>
 </div>
 </div></section>
-<section class="con" id="contacto"><div class="in"><h2>Contame cómo les fue</h2><p>Soy Marco E. Velazquez, el autor. Los dos juegos están en prueba y me sirve saber qué momento les gustó, qué no funcionó o si alguna pregunta no coincide con tu Biblia.</p><div class="acc"><a class="btn a" href="https://wa.me/5493735529113?text=Hola%20Marco%2C%20prob%C3%A9%20los%20juegos%20y%20te%20cuento%3A%20" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div><p>WhatsApp: +54 9 3735 52-9113.<span class="mail" hidden><br>Correo: <a class="ml"></a></span></p></div></section>
+<section class="con" id="contacto"><div class="in"><h2>Contame cómo les fue</h2><p>Soy Marco E. Velazquez, el autor. Los dos juegos están en prueba y me sirve saber qué momento les gustó, qué no funcionó o si alguna pregunta no coincide con tu Biblia.</p><div id="fo"></div><p>También por WhatsApp: +54 9 3735 52-9113.<span class="mail" hidden><br>Correo: <a class="ml"></a></span></p></div></section>
 </main>
 <footer><div class="in"><p>App creada por velazquezmarcoe con asistencia de IA. Idea, dirección y textos: Marco E. Velazquez.</p><p>Citas bíblicas: Reina-Valera 1960 © Sociedades Bíblicas en América Latina, 1960; renovado © Sociedades Bíblicas Unidas, 1988. Nueva Traducción Viviente © Tyndale House Foundation, 2010. Traducción en Lenguaje Actual © Sociedades Bíblicas Unidas, 2000.</p><p>No pide cuenta ni datos. Los nombres y el avance quedan solo en tu aparato. <a href="privacidad.html">Privacidad</a></p></div></footer>
 <script src="contacto.js"></script>
+<script src="medir.js"></script>
 <script>
+document.getElementById('fo').innerHTML=MEDIR.form({p:'Escribilo y tocá Enviar. Me llega directo.',go:'a',quieto:1});
 if(window.CORREO){document.querySelectorAll('.mail').forEach(e=>{e.hidden=false});document.querySelectorAll('.ml').forEach(e=>{e.textContent=window.CORREO;e.href='mailto:'+window.CORREO})}
 document.querySelectorAll('.dir').forEach(e=>{e.textContent=(location.host+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'')});
 if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
