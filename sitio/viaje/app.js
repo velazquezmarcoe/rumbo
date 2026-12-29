@@ -1,3 +1,4 @@
+if(!document.getElementById('c3')){const c=document.createElement('canvas');c.id='c3';c.hidden=true;document.body.prepend(c);let ya=1;try{ya=sessionStorage['rumbo-nueva'];sessionStorage['rumbo-nueva']=1}catch(e){}if(!ya)fetch(location.href,{cache:'reload'}).then(()=>location.reload()).catch(()=>{})}
 /* Navegación, pantallas, tripulación, sonido y guardado */
 {
 const U=UI,$=(s,r)=>(r||document).querySelector(s),app=$('#app'),md=$('#md'),tv=$('#tv');
