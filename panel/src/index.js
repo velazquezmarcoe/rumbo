@@ -3,6 +3,7 @@
 import {PANEL, ENTRADA, CLAVE, GOOGLE} from './pagina.js';
 import {APPS} from './apps.js';
 import {VERSIONES} from './versiones.js';
+import {REGLAS, luces, avisos} from './reglas.js';
 export {Sala} from './sala.js';
 
 const TABLAS = [
@@ -14,7 +15,11 @@ const TABLAS = [
   'CREATE INDEX IF NOT EXISTS com_t ON comentarios(t)',
   // sesiones de tele, PC o tablet manejadas con celulares: cuántos hubo a la vez y cuánto tiempo
   'CREATE TABLE IF NOT EXISTS mandos(s TEXT NOT NULL,a TEXT NOT NULL,n INTEGER NOT NULL,seg INTEGER NOT NULL,PRIMARY KEY(s,a)) WITHOUT ROWID',
-  'CREATE TABLE IF NOT EXISTS ajustes(k TEXT PRIMARY KEY,v TEXT NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS ajustes(k TEXT PRIMARY KEY,v TEXT NOT NULL)',
+  // aparatos de Marco: siguen guardados, pero no entran en ninguna cuenta
+  'CREATE TABLE IF NOT EXISTS mios(u TEXT PRIMARY KEY,t INTEGER NOT NULL)',
+  // lo que se elige en el panel, como la fecha desde la que se cuenta
+  'CREATE TABLE IF NOT EXISTS opciones(k TEXT PRIMARY KEY,v TEXT NOT NULL)'
 ];
 // La primera vez no hay tablas: se crean solas y se repite el pedido.
 const conTablas = async (db, f) => {
@@ -62,25 +67,42 @@ async function comentario(o, db) {
   return true;
 }
 
-// Lo que cambia todo el tiempo: se pide cada 20 segundos y es barato.
+const medianoche = f => Date.parse(f + 'T00:00:00Z') / 1000 + HUSO; // de un día de Argentina
+const FECHA = {test: f => typeof f === 'string' && /^20\d\d-\d\d-\d\d$/.test(f) && !isNaN(Date.parse(f)) && new Date(f).toISOString().slice(0, 10) === f};
+const glob = app => app ? app + ':*' : '*';
+
+// Lo que cambia todo el tiempo: se pide cada 20 segundos y es barato. Un renglón por aparato, con lo último que hizo.
 const enVivo = (db, app) => [
-  db.prepare("SELECT en,COUNT(DISTINCT u) n FROM sesiones WHERE ult>? AND en GLOB ? GROUP BY en ORDER BY n DESC").bind(ahora() - 120, app ? app + ':*' : '*'),
-  db.prepare('SELECT COUNT(*) n FROM comentarios WHERE leido=0 AND en GLOB ?').bind(app ? app + ':*' : '*')
+  db.prepare('SELECT u,disp,en,MAX(ult) ult,EXISTS(SELECT 1 FROM mios m WHERE m.u=x.u) mio FROM sesiones x WHERE ult>? AND en GLOB ? GROUP BY u ORDER BY ult DESC LIMIT 40').bind(ahora() - 120, glob(app)),
+  db.prepare('SELECT COUNT(*) n FROM comentarios WHERE leido=0 AND en GLOB ?').bind(glob(app))
 ];
 async function vivo(app, db) {
   const [a, b] = await db.batch(enVivo(db, app));
   return {vivo: a.results, sin: b.results[0].n};
 }
 
+/* de los pasos de una app (apps.js) a una cuenta: el más lejano que tocó cada aparato entre d0 y d1 */
+const paso = (app, d0, d1, B) => {
+  const P = APPS[app].pasos, c = P.map((p, i) => p.l ? `WHEN ${p.l.map(x => `l.l GLOB '${app}:${x}'`).join(' OR ')} THEN ${i}` : '').reverse().join(' ');
+  return `SELECT p,COUNT(*) n FROM (SELECT x.u,MAX(COALESCE(CASE ${c} END,0)) p FROM ${B} x LEFT JOIN lugares l ON l.s=x.s AND l.l GLOB '${app}:*' WHERE x.ult>=${d0} AND x.ult<${d1} AND (x.en GLOB '${app}:*' OR l.l IS NOT NULL) GROUP BY x.u) GROUP BY p`;
+};
+// quien llegó a un paso también cuenta en los anteriores
+const suma = L => [0, 1, 2, 3].map(i => L.reduce((t, x) => t + (x.p >= i ? x.n : 0), 0));
+/* de los que entraron por primera vez hace entre a y b días, cuántos abrieron la app otro día dentro de los 7 siguientes */
+const vuelta = (hoy, a, b, S) => `SELECT COUNT(*) t,COALESCE(SUM(v),0) v FROM (SELECT p.u,EXISTS(SELECT 1 FROM ${S} y WHERE y.u=p.u AND y.ini>=p.d+${DIA} AND y.ini<p.d+${8 * DIA}) v FROM (SELECT u,(MIN(ini)-${HUSO})/${DIA}*${DIA}+${HUSO} d FROM ${S} GROUP BY u) p WHERE p.d>=${hoy - b * DIA} AND p.d<=${hoy - a * DIA})`;
+
 // app: una de APPS, o '' para todas. El nombre ya viene validado, por eso puede ir dentro de la consulta.
 async function datos(dias, app, db) {
-  const n = ahora(), hoy = Math.floor((n - HUSO) / DIA) * DIA + HUSO, d0 = dias ? hoy - (dias - 1) * DIA : 0, dg = Math.max(d0, hoy - 89 * DIA);
-  const q = (s, ...v) => db.prepare(s).bind(...v), g = app ? app + ':*' : '*';
-  const S = app ? `(SELECT a.s,a.u,a.ini,a.ult,a.disp,(SELECT COALESCE(SUM(l.seg),0) FROM lugares l WHERE l.s=a.s AND l.l GLOB '${g}') seg FROM sesiones a WHERE a.en GLOB '${g}' OR EXISTS(SELECT 1 FROM lugares l WHERE l.s=a.s AND l.l GLOB '${g}'))` : 'sesiones';
-  const J = 'FROM sesiones x JOIN lugares l ON l.s=x.s WHERE x.ult>=?1 AND l.l GLOB ?2', mom = !!(app && APPS[app].momentos), D = " AND l.l GLOB '" + (mom ? app : 'x') + ":d[0-9]*-?'";
+  const f = await db.prepare("SELECT v FROM opciones WHERE k='desde'").first(), desde = f && FECHA.test(f.v) ? f.v : REGLAS.desde, d9 = medianoche(desde);
+  const n = ahora(), hoy = Math.floor((n - HUSO) / DIA) * DIA + HUSO, fin = hoy + 2 * DIA, d0 = dias ? hoy - (dias - 1) * DIA : 0, dg = Math.max(d0, hoy - 89 * DIA), min = REGLAS.solo;
+  // B: las sesiones que se cuentan. Quedan afuera los aparatos de Marco y lo anterior a la fecha elegida.
+  const B = `(SELECT * FROM sesiones WHERE ini>=${d9} AND u NOT IN (SELECT u FROM mios))`;
+  const de = a => a ? `(SELECT a.s,a.u,a.ini,a.ult,a.disp,a.en,(SELECT COALESCE(SUM(l.seg),0) FROM lugares l WHERE l.s=a.s AND l.l GLOB '${a}:*') seg FROM ${B} a WHERE a.en GLOB '${a}:*' OR EXISTS(SELECT 1 FROM lugares l WHERE l.s=a.s AND l.l GLOB '${a}:*'))` : B;
+  const q = (s, ...v) => db.prepare(s).bind(...v), g = glob(app), S = de(app);
+  const J = `FROM ${B} x JOIN lugares l ON l.s=x.s WHERE x.ult>=?1 AND l.l GLOB ?2`, mom = !!(app && APPS[app].momentos), D = " AND l.l GLOB '" + (mom ? app : 'x') + ":d[0-9]*-?'";
   const R = await db.batch([
-    q(`SELECT COUNT(DISTINCT u) u,COUNT(*) s,COALESCE(SUM(seg),0) seg,COALESCE(SUM(seg>=10),0) sl,COALESCE(SUM(CASE WHEN seg>=10 THEN seg END),0) segl FROM ${S} WHERE ult>=?`, d0),
-    q(`SELECT seg FROM ${S} WHERE ult>=?1 AND seg>=10 ORDER BY seg LIMIT 1 OFFSET (SELECT COUNT(*)/2 FROM ${S} WHERE ult>=?1 AND seg>=10)`, d0),
+    q(`SELECT COUNT(DISTINCT u) u,COUNT(*) s,COALESCE(SUM(seg),0) seg,COALESCE(SUM(seg>=${min}),0) sl,COALESCE(SUM(CASE WHEN seg>=${min} THEN seg END),0) segl FROM ${S} WHERE ult>=?`, d0),
+    q(`SELECT seg FROM ${S} WHERE ult>=?1 AND seg>=${min} ORDER BY seg LIMIT 1 OFFSET (SELECT COUNT(*)/2 FROM ${S} WHERE ult>=?1 AND seg>=${min})`, d0),
     q(`SELECT COUNT(*) n FROM (SELECT u FROM ${S} GROUP BY u HAVING MIN(ini)>=?)`, d0),
     q(`SELECT date(ult-${HUSO},'unixepoch') d,COUNT(DISTINCT u) u,COUNT(*) s FROM ${S} WHERE ult>=? GROUP BY d ORDER BY d`, dg),
     q(`SELECT l.l,SUM(l.seg) seg,COUNT(DISTINCT x.u) u ${J} GROUP BY l.l ORDER BY seg DESC LIMIT 400`, d0, g),
@@ -90,10 +112,26 @@ async function datos(dias, app, db) {
     q(`SELECT disp,COUNT(DISTINCT u) n FROM ${S} WHERE ult>=? GROUP BY disp ORDER BY n DESC`, d0),
     q('SELECT id,t,en,disp,m,txt,firma,pub,leido FROM comentarios WHERE en GLOB ? ORDER BY t DESC LIMIT 200', g),
     q(`SELECT COUNT(*) t,COALESCE(SUM(m.n=1),0) uno,COALESCE(SUM(m.n>1),0) mas,COALESCE(SUM(m.seg),0) seg,COALESCE(MAX(m.n),0) mx FROM ${S} x LEFT JOIN (SELECT s,MAX(n) n,SUM(seg) seg FROM mandos WHERE a GLOB ?2 GROUP BY s) m ON m.s=x.s WHERE x.ult>=?1 AND x.disp<>'cel'`, d0, app || '*'),
+    q('SELECT m.u,m.t,(SELECT x.disp FROM sesiones x WHERE x.u=m.u ORDER BY x.ult DESC LIMIT 1) disp,(SELECT MAX(x.ult) FROM sesiones x WHERE x.u=m.u) ult FROM mios m ORDER BY m.t DESC LIMIT 50'),
     ...enVivo(db, app)
   ]);
+  // el semáforo de las dos apps se calcula siempre: los avisos de «Todas» salen de ahí
+  const K = Object.keys(APPS).filter(k => !app || k === app), A = await db.batch(K.flatMap(k => {
+    const s = de(k), fin4 = APPS[k].pasos[3].l.map(x => `l.l GLOB '${k}:${x}'`).join(' OR ');
+    return [
+      q(paso(k, hoy - 6 * DIA, fin, B)), q(paso(k, hoy - 13 * DIA, hoy - 6 * DIA, B)), q(paso(k, d0, fin, B)),
+      q(vuelta(hoy, 8, 14, s)), q(vuelta(hoy, 15, 21, s)),
+      q(`SELECT en,COUNT(*) n FROM ${s} x WHERE ult>=? AND seg>=${min} AND en GLOB '${k}:*' AND NOT EXISTS(SELECT 1 FROM lugares l WHERE l.s=x.s AND (${fin4})) GROUP BY en ORDER BY n DESC,en`, d0),
+      q(`SELECT COUNT(*) n FROM ${s} WHERE ult>=? AND seg<${min}`, d0),
+      q(APPS[k].momentos ? `SELECT CAST(substr(l.l,${k.length + 3}) AS INTEGER) d,COUNT(DISTINCT x.u) n FROM ${B} x JOIN lugares l ON l.s=x.s WHERE l.l GLOB '${k}:d[0-9]*-e' GROUP BY d ORDER BY d` : 'SELECT 1 d,0 n WHERE 0')
+    ];
+  }));
+  const luz = K.map((k, i) => {
+    const [h, a, p, v, w, van, solo, via] = A.slice(i * 8, i * 8 + 8).map(x => x.results), H = suma(h), V = [v[0].v, v[0].t];
+    return {k, h: H, vh: V, luces: luces(APPS[k], H, suma(a), V, [w[0].v, w[0].t]), pasos: suma(p), van, solo: solo[0].n, via};
+  });
   const r = R.map(x => x.results);
-  return {t: n, app, desde: dg, hasta: hoy, res: r[0][0], med: r[1][0] ? r[1][0].seg : 0, nuevos: r[2][0].n, dias: r[3], lug: r[4], par: r[5], dia: r[6], apps: r[7], disp: r[8], com: r[9], man: r[10][0], vivo: r[11], sin: r[12][0].n};
+  return {t: n, app, cuenta: desde, propuesta: REGLAS.desde, desde: Math.max(dg, d9), hasta: hoy, res: r[0][0], med: r[1][0] ? r[1][0].seg : 0, nuevos: r[2][0].n, dias: r[3], lug: r[4], par: r[5], dia: r[6], apps: r[7], disp: r[8], com: r[9], man: r[10][0], mios: r[11], vivo: r[12], sin: r[13][0].n, salud: luz, mejoras: avisos(luz, APPS)};
 }
 
 /* clave: la cookie lleva el vencimiento firmado con la misma clave, así cambiarla cierra todas las sesiones */
@@ -204,6 +242,18 @@ export default {
         const o = await leer(r);
         if (!o || !ID.test(o.id)) return json({ok: false}, 400);
         await (p === '/leido' ? db.prepare('UPDATE comentarios SET leido=? WHERE id=?').bind(o.v ? 1 : 0, o.id) : db.prepare('DELETE FROM comentarios WHERE id=?').bind(o.id)).run();
+        return json({ok: true});
+      }
+      if (r.method === 'POST' && p === '/mio') {
+        const o = await leer(r);
+        if (!o || !ID.test(o.u)) return json({ok: false}, 400);
+        await conTablas(db, () => (o.v ? db.prepare('INSERT OR IGNORE INTO mios(u,t) VALUES(?,?)').bind(o.u, ahora()) : db.prepare('DELETE FROM mios WHERE u=?').bind(o.u)).run());
+        return json({ok: true});
+      }
+      if (r.method === 'POST' && p === '/desde') {
+        const o = await leer(r);
+        if (!o || !FECHA.test(o.f) || medianoche(o.f) > ahora()) return json({ok: false}, 400);
+        await conTablas(db, () => db.prepare("INSERT INTO opciones(k,v) VALUES('desde',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(o.f).run());
         return json({ok: true});
       }
       if (r.method === 'POST' && p === '/salir') return new Response(null, {status: 303, headers: {location: '/', 'set-cookie': 'panel=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'}});
