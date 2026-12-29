@@ -17,6 +17,8 @@ C=LAUNCHER; [ $1 = tele ] && C=LEANBACK_LAUNCHER
 echo "EN EL MENU:"; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.$C | grep rumbo
 abre(){ adb shell am start -W -n $1/ar.rumbo.juegos.Principal | grep -E "Status|TotalTime"; }
 sleep 45; adb shell input keyevent KEYCODE_HOME; sleep 5
+# sin internet desde el principio: prueba la copia de esta rama (no lo publicado) y no suma nada al panel
+adb shell svc wifi disable; adb shell svc data disable; sleep 4
 abre ar.rumbo.arca; sleep 15; foto $1 arca-inicio
 t KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER; sleep 1; foto $1 arca-jugadores
 t KEYCODE_DPAD_CENTER; sleep 2; foto $1 arca-pregunta
@@ -24,9 +26,8 @@ t KEYCODE_DPAD_CENTER; sleep 1; foto $1 arca-respuesta
 for i in $(seq 1 26); do t KEYCODE_DPAD_CENTER; done; foto $1 arca-final
 t KEYCODE_BACK; sleep 1; foto $1 arca-atras
 t KEYCODE_BACK; sleep 2; echo "SALIO: $(adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity')"
-adb shell svc wifi disable; adb shell svc data disable; sleep 4
-abre ar.rumbo.arca; sleep 12; foto $1 arca-sin-internet
-abre ar.rumbo.viaje; sleep 14; foto $1 viaje-primera-vez-sin-internet
-t KEYCODE_DPAD_CENTER; sleep 1; foto $1 viaje-ok
+abre ar.rumbo.viaje; sleep 18; foto $1 viaje-inicio
+for i in $(seq 1 12); do t KEYCODE_DPAD_CENTER; sleep 4; foto $1 viaje-$i; done
+t KEYCODE_BACK; sleep 1; foto $1 viaje-atras
 echo "ERRORES:"; adb logcat -d | grep -E "FATAL|AndroidRuntime|Uncaught|ERROR:CONSOLE" | head -20
 exit 0
