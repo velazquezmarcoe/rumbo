@@ -6,7 +6,7 @@ const crear=()=>{
  const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const cod=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return[...a].map(x=>'0123456789abcdefghijklmnopqrstuv'[x&31]).join('')};
  const ua=navigator.userAgent,disp=/\bTV\b|BRAVIA|AFT[A-Z]|GoogleTV|SmartTV|SMART-TV|Tizen|Web0S|CrKey/i.test(ua)?'tv':/iPad|Tablet/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1||/Android/.test(ua)&&!/Mobile/.test(ua)?'tab':/Mobi|iPhone|Android/i.test(ua)?'cel':'pc';
- let VER={"arca":"2.3","viaje":"2.2"},en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
+ let VER={"viaje":"2.3","arca":"2.3"},en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
  /* no se cuentan los navegadores manejados por programas */
  const robot=!!navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot\b|crawl|spider/i.test(ua);
  const mide=()=>!!PANEL&&!self.PRUEBA&&!robot&&!get('rumbo-nomedir',0)&&!navigator.globalPrivacyControl;

@@ -181,8 +181,9 @@ const quiz=(E,t,p,qs,end)=>{live(true);let i=0,ok=0;const show=()=>{const q=qs[i
   n(){if(Date.now()<lock)return;i++;i<qs.length?show():end(ok,qs.length)}});focus(E)};show()};
 Object.assign(U,{R,mix,mm,esc,cap,art,ico,on,fin,intro,head,every,after,beep,yes,no,win,bell,party,bag,crew,live,quiz,fit,hecho,hook:f=>{keyHook=f},save:keep,S:()=>S,family:()=>A.family()});
 
-const review=w=>{clr();S.v='rev';S.d=w*7+7;lug();document.body.dataset.v='rev';document.body.dataset.w=w;app.innerHTML=`<div class="hd"><span class="k">Repaso de la semana ${w+1}</span><div class="row">${mudo()}<button class="btn" data-a="home">Mapa</button></div></div><div class="st full"><div class="gm" id="g"></div></div><div class="ft"><div class="row"><button class="btn" data-a="who">¿A quién le toca?</button></div><button class="btn go" id="nx" data-a="home">Volver al mapa</button></div>`;
- const E=$('#g'),q=[];for(let i=w*7+1;i<w*7+8;i++)q.push(...DIN[i].z);const c=LIBRO[w*7+6].x[0];quiz(E,'Gran repaso','Diez preguntas sobre las historias de la semana. Jueguen todos juntos.',mix(q).slice(0,10),(a,b)=>{party();fin(E,{t:'¡A festejar!'},`${a} de ${b}`,()=>review(w),`<p class="fb"><b>${c[0]}:</b> ${dot(c[1])}</p>`)})};
+const review=w=>{clr();S.v='rev';S.d=w*7+7;lug();const B=document.body;B.dataset.v='rev';B.dataset.w=w;B.classList.remove('en3d','pray');c3.hidden=true;app.innerHTML=`<div class="hd"><span class="k">Repaso de la semana ${w+1}</span><div class="row">${mudo()}<button class="btn" data-a="home">Mapa</button></div></div><div class="st full"><div class="gm" id="g"></div></div><div class="ft"><div class="row"><button class="btn" data-a="who">¿A quién le toca?</button></div></div>`;
+ /* solo entra lo que ya hicieron; si todavía no empezaron esa semana, entra toda */
+ const E=$('#g'),W=[1,2,3,4,5,6,7].map(i=>w*7+i),H=W.filter(i=>S.done.includes(i)),D=H.length?H:W,q=mix(D.flatMap(i=>DIN[i].z)).slice(0,10),c=LIBRO[D[D.length-1]-1].x[0];quiz(E,'Gran repaso',`${{10:'Diez',9:'Nueve',6:'Seis',3:'Tres'}[q.length]||q.length} preguntas sobre las historias ${D.length<7?'de los días que ya hicieron':'de la semana'}. Jueguen todos juntos.`,q,(a,b)=>{party();$('.ft').insertAdjacentHTML('beforeend','<button class="btn go" data-a="home">Volver al mapa</button>');fin(E,{t:'¡A festejar!'},`${a} de ${b}`,()=>review(w),`<p class="fb"><b>${c[0]}:</b> ${dot(c[1])}</p>`)})};
 
 /* ---------- pantallas y acciones ---------- */
 let rl=null;
@@ -256,7 +257,7 @@ document.addEventListener('keydown',e=>{const K=e.key,box=md.hidden?app:md,ae=do
   const cx=r.left+r.width/2-a.left-a.width/2,cy=r.top+r.height/2-a.top-a.height/2;if((d[0]?cx*d[0]:cy*d[1])<=1)return;
   const o=d[0]?Math.max(0,r.top-a.bottom,a.top-r.bottom):Math.max(0,r.left-a.right,a.left-r.right),s=d[0]?Math.max(0,g)+o*3+Math.abs(cy)*.3:Math.max(0,g)*3+o*.5+Math.abs(cx)*.2;if(s<bs){bs=s;best=b}});
  if(best){best.focus();best.scrollIntoView({block:'nearest'})}});
-document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('button');if((e.movementX||e.movementY)&&b&&b!==document.activeElement&&!b.disabled&&b.tabIndex>=0&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))b.focus({preventScroll:true})});
+let raX=-1,raY=-1;document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('button'),mv=raX>=0&&(e.clientX!==raX||e.clientY!==raY);raX=e.clientX;raY=e.clientY;if(mv&&b&&b!==document.activeElement&&!b.disabled&&b.tabIndex>=0&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))b.focus({preventScroll:true})});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.v==='home'&&va3()&&md.hidden&&!quieta3)draw();else{fit();mide3()}},120)});
 try{speechSynthesis.getVoices()}catch(e){}
 const start=d=>{const ok=s=>s&&Array.isArray(s.done)&&Array.isArray(s.fam)&&s.d>0&&s.d<22,hot=ok(d),s=hot?d:load('rumbo',null);

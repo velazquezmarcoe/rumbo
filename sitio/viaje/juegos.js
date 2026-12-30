@@ -26,7 +26,7 @@ const sig=(E,g,t)=>{const n=document.createElement('div');n.className='row';n.in
 
 G.arma=(E,g)=>{live(true);let sel=g.all?g.i.map((_,j)=>j):[];const kg=()=>sel.reduce((a,j)=>a+g.i[j][1],0),h=j=>sel.includes(j);
  const show=()=>{const c=kg();E.innerHTML=head(g)+`<p class="in">${g.p}</p><div class="two"><div class="bs c2">${g.i.map((x,j)=>`<button class="${h(j)?'sel':''}" ${j?'':'data-f'} data-g="c" data-j="${j}">${x[0]}: ${x[1]}</button>`).join('')}</div><div><div id="es">${SC[g.sc](h,null,c)}</div></div></div><div class="row"><button class="btn go" data-g="b">${g.go}</button><p class="d tot" id="to"></p></div>`;tot();
-  on(E,{c(b){const j=+b.dataset.j;sel=h(j)?sel.filter(x=>x!==j):[...sel,j];b.classList.toggle('sel');beep([[h(j)?523:392,0,.12]]);$('#es').innerHTML=SC[g.sc](h,null,kg());tot()},b:go});focus(E)};
+  on(E,{c(b){const j=+b.dataset.j;sel=h(j)?sel.filter(x=>x!==j):[...sel,j];b.classList.toggle('sel');beep([[h(j)?523:392,0,.12]]);$('#es').innerHTML=SC[g.sc](h,null,kg());tot();U.fit()},b:go});focus(E)};
  const tot=()=>{const c=kg(),e=$('#to');e.textContent=`${c} de ${g.n} ${g.u}`;e.classList.toggle('mal',c>g.n)};
  const go=()=>{const c=kg(),m=g.i.findIndex((x,j)=>x[2]&&!h(j)),st=c>g.n?'ov':m<0?'ok':m,fig=SC[g.sc](h,st,c);
   if(st==='ok'){party();return fin(E,g,g.ok,()=>G.arma(E,g),`<div class="esf">${fig}</div>`)}no();
