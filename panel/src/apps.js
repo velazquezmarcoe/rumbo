@@ -20,6 +20,13 @@ export const APPS = {
     textos: {empiezan: 'Siguen jugando', noEmpiezan: 'Abren el reto y lo dejan enseguida', pEmpiezan: 'abrieron el reto y no contestaron dos preguntas.', noTerminan: 'Empiezan el reto y no lo terminan', pTerminan: 'contestaron dos preguntas y no terminaron el reto.'},
     lugares: {p1: 'Pregunta 1', p2: 'Pregunta 2', p3: 'Pregunta 3', p4: 'Pregunta 4', p5: 'Pregunta 5', fin: 'Resultado', desafio: 'Desafiar a alguien'}
   },
+  llena: {
+    n: 'Llená el arca', url: 'https://velazquezmarcoe.github.io/rumbo/llena/',
+    pasos: [{n: 'Abrieron el juego'}, {n: 'Empezaron a jugar', l: ['juega', 'p1']}, {n: 'Llegaron a la mitad', l: ['p[6789]', 'p10']}, {n: 'Terminaron', l: ['fin', 'desafio']}],
+    logro: {l: 'desafio', n: 'Desafiaron a alguien'},
+    textos: {empiezan: 'Empiezan a jugar', noEmpiezan: 'Abren, pero no empiezan a jugar', pEmpiezan: 'abrieron el juego y no tocaron «Jugar».', noTerminan: 'Empiezan, pero no terminan la ronda', pTerminan: 'empezaron a jugar y no llegaron a las diez pistas.'},
+    lugares: {inicio: 'Inicio', juega: 'Empezar una ronda', ...Object.fromEntries(Array.from({length: 10}, (_, i) => ['p' + (i + 1), 'Pista ' + (i + 1)])), fin: 'Resultado', desafio: 'Desafiar a alguien'}
+  },
   viaje: {
     n: 'Rumbo y Propósito', url: 'https://velazquezmarcoe.github.io/rumbo/viaje/',
     pasos: [{n: 'Abrieron la app'}, {n: 'Anotaron a la familia', l: ['mapa']}, {n: 'Empezaron un día', l: ['d[0-9]*']}, {n: 'Terminaron un día', l: ['d[0-9]*-e']}],
