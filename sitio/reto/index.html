@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reto del día</title>
+<meta name="description" content="Cinco preguntas de la Biblia por día, las mismas para todos. Gratis.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Reto del día"><meta property="og:title" content="Reto del día"><meta property="og:description" content="¿Cuántas sabés? Cinco preguntas de la Biblia por día, las mismas para todos. Gratis."><meta property="og:url" content="https://velazquezmarcoe.github.io/rumbo/reto/"><meta property="og:image" content="https://velazquezmarcoe.github.io/rumbo/iconos/og-arca.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d6673">
+<link rel="icon" type="image/png" href="../iconos/arca-192.png">
+<link rel="apple-touch-icon" href="../iconos/arca-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#15323b;--cie:#0d6673;--mar:#0b4a5e;--sun:#ffd23f;--ok:#2f8f3f;--no:#c23f1f;--cr:#fdf4df}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px}
+body{margin:0;min-height:100dvh;color-scheme:light;background:var(--mar);color:#fff;font:600 1rem/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.12;text-wrap:balance}
+button,.b{font:inherit;font-weight:800;border:0;border-radius:.8rem;min-height:3.1rem;padding:.5rem 1rem;cursor:pointer;color:var(--ink);background:var(--cr);text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--sun);font-size:1.15rem}.lin{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff8c}
+:focus-visible{outline:.25rem solid var(--sun);outline-offset:.2rem}.pri:focus-visible{outline-color:#fff}
+.cie{background:linear-gradient(#0d6673,#3f9fa0 84%,#1c6f82 84%,#0b4a5e)}.cie>*{max-width:34rem;margin:auto;padding-inline:1rem}
+#p{max-width:34rem;margin:auto;padding:.8rem 1rem 1.2rem}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:800;padding-block:.1rem 0}.cab #ini{background:none;color:#fff;padding:0;min-height:2.75rem;display:flex;align-items:center;text-decoration:none;font:800 1.2rem/1 "Baloo 2",Nunito,sans-serif}
+.ent{display:grid;gap:.7rem}.ent .b{display:grid;justify-content:start;gap:.1rem;padding:.75rem 1rem;justify-items:start;text-align:start;font-weight:600;font-size:1rem}.ent b{font:800 1.35rem/1.15 "Baloo 2",Nunito,sans-serif}
+.dib svg{display:block;width:100%;max-height:30vh;overflow:visible}.dib path[class]{fill:none;stroke-width:13}
+.fr{opacity:.17}.fj{stroke:var(--c);stroke-dasharray:1.02;stroke-dashoffset:1.02}.fj.si{stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-out}.fj.er{stroke:#fff;stroke-dashoffset:0;opacity:.5;transition:stroke-dashoffset .9s ease-out}
+#p{display:grid;gap:.8rem}#p h1{font-size:1.65rem}.ops{display:grid;gap:.6rem}.ops button{justify-content:flex-start;text-align:start;font-size:1.1rem}
+.ops .si{background:var(--ok);color:#fff}.ops .er{background:var(--no);color:#fff}.ops button:disabled{cursor:default}
+.ops span{margin-inline-start:auto;padding-inline-start:.8rem;font-size:.95rem;white-space:nowrap}
+.exp{font-size:1.08rem}.cita{color:var(--sun);font-weight:800}.reta{color:var(--sun);font-weight:800}
+.fin{text-align:center}.fin h1{font-size:2.1rem}.pun{font:800 3.4rem/1 "Baloo 2",Nunito,sans-serif;color:var(--sun)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cha{background:var(--cr);color:var(--ink);border-radius:.8rem;padding:.9rem 1rem;text-align:start;display:grid;gap:.35rem}.cha h2{font-size:1.25rem}
+summary{cursor:pointer;font-weight:800;min-height:2.75rem;display:flex;align-items:center;justify-content:center}details ol{margin:0;padding:0 0 0 1.3em;text-align:start;display:grid;gap:.6rem}
+.pru{max-width:34rem;margin:0 auto;padding:.8rem 1rem 2rem;display:grid;gap:.6rem;border-top:1px solid #ffffff40;font-size:.95rem}.pru div{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}.pru button{font-size:.9rem;padding:.4rem}
+footer{max-width:34rem;margin:auto;padding:0 1rem 1.5rem;font-size:.82rem;color:#d5e6e8}footer a{color:inherit}
+@media(min-width:900px) and (orientation:landscape){html{font-size:min(1.85vw,3.3vh)}main{display:grid;grid-template-columns:50% 50%;min-height:100dvh}.cie{display:grid;grid-template-rows:auto 1fr;background:linear-gradient(#0d6673,#3f9fa0 67%,#1c6f82 67%,#0b4a5e)}.cie>*{max-width:none;width:100%}.cab{padding:1.2rem 1.6rem 0}.dib{display:grid;align-items:end;padding:0 1.2rem 10vh}.dib svg{max-height:none}#p{max-width:none;width:100%;padding:0 2.2rem;align-content:center;margin:0}.fin{text-align:start}.fin .cha{padding:.6rem 1rem}.fin h1{font-size:1.7rem}.pru,.fin details{display:none}.pun{font-size:2.8rem}footer{position:absolute;inset:auto 50% 0 0;max-width:none;padding:0 1.6rem 1rem;font-size:.6rem}main{position:relative}}
+@media(max-height:660px) and (max-width:899px){.dib svg{max-height:21vh}#p h1{font-size:1.4rem}#p{gap:.5rem;padding-top:.5rem}.ops{gap:.45rem}.ops button{min-height:2.8rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="cie"><div class="cab"><a id="ini" href="../">Rumbo al arca</a><span id="num"></span></div>
+<div class="dib"><svg viewBox="14 -80 572 240" role="img" aria-label="El arca de Noé con un arcoíris de cinco franjas, una por cada pregunta"><path class="fr" d="M140 118a190 190 0 0 1 380 0" stroke="#fff"/><path class="fj" pathLength="1" style="--c:#e8502f" d="M140 118a190 190 0 0 1 380 0"/><path class="fr" d="M153 118a177 177 0 0 1 354 0" stroke="#fff"/><path class="fj" pathLength="1" style="--c:#ff9a3d" d="M153 118a177 177 0 0 1 354 0"/><path class="fr" d="M166 118a164 164 0 0 1 328 0" stroke="#fff"/><path class="fj" pathLength="1" style="--c:#ffd23f" d="M166 118a164 164 0 0 1 328 0"/><path class="fr" d="M179 118a151 151 0 0 1 302 0" stroke="#fff"/><path class="fj" pathLength="1" style="--c:#5fb36a" d="M179 118a151 151 0 0 1 302 0"/><path class="fr" d="M192 118a138 138 0 0 1 276 0" stroke="#fff"/><path class="fj" pathLength="1" style="--c:#4a90d9" d="M192 118a138 138 0 0 1 276 0"/><g><ellipse cx="312" cy="142" rx="282" ry="13" fill="#17331d" opacity=".32"/><path d="M30 48 88 38V126Q88 146 104 146L560 131Q572 131 572 116V53L88 38 30 48v66q0 16 16 21l46 11q-4-6-4-20V38z" fill="#5f3a1c"/><path d="M88 38 572 53v66q0 12-14 12.5L108 145.5Q88 146 88 128z" fill="#8d592c"/><path d="M30 48 88 38v90q0 14 10 18l-52-12q-16-4-16-20z" fill="#5f3a1c"/><path d="M88 120.1L572 112.3V119q0 12-14 12.5L108 145.5Q88 146 88 128z" fill="#54321a"/><path d="M30 113.4L88 120.1V128q0 14 10 18l-52-12q-16-4-16-20z" fill="#3c2412"/><path d="M88 51.0L572 62.4M88 60.7L572 69.4M88 83.4L572 85.8M88 93.1L572 92.8M88 102.8L572 99.8M88 129.8L572 119.3" stroke="#70431f" stroke-width="1.5" fill="none"/><path d="M88 72.6L572 78.0M88 113.6L572 107.6" stroke="#4a2b14" stroke-width="4.5" fill="none"/><path d="M30 75.5L88 72.6M30 108.2L88 113.6" stroke="#33200f" stroke-width="4.5" fill="none"/><path d="M233.2 42.5V138.5M301.0 44.6V136.6M378.4 47.0V134.3M431.6 48.6V132.7M480.0 50.1V131.3M528.4 51.6V129.9" stroke="#5c3719" stroke-width="3.5" fill="none"/><path d="M58 28 556 45 580 53 84 38z" fill="#6b4323"/><path d="M58 28 24 47l62-9z" fill="#54331a"/><path d="M84 38 580 53v6L84 45zM84 38 24 47v7l60-9z" fill="#2f1b0d"/><path d="M317.9 53.1L363.9 54.3L363.9 71.1L317.9 70.4z" fill="#33200f"/><path d="M321.3 55.5L360.5 56.5L360.5 69.2L321.3 68.6z" fill="#160c06"/><path d="M129.1 78.3L192.1 78.8L192.1 141.3L129.1 143.1z" fill="#33200f"/><path d="M134.9 82.5L186.3 82.8L186.3 141.4L134.9 143.0z" fill="#160c06"/><path d="M134.9 82.5L186.3 82.8L186.3 141.4L134.9 143.0z" fill="#ff9a3d" opacity=".22"/><path d="M134.9 143.0L186.3 141.4L156.3 170.0L96.9 172.0z" fill="#b27a41"/><path d="M123 151L177 149M110 160L167 158" stroke="#7a4a22" stroke-width="2.5"/></g></svg></div></header>
+<section id="p" aria-live="polite"></section>
+</main>
+
+<footer>Autor: MarcoV. <a href="../privacidad.html">Privacidad</a>. Texto bíblico: Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988. Reina-Valera 1960 ® es una marca registrada de las Sociedades Bíblicas Unidas y puede ser usada solo bajo licencia.</footer>
+<script src="../contacto.js"></script>
+<script src="../medir.js"></script>
+<script src="../compartir.js"></script>
+<script src="../arca/preguntas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),p=$('#p');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* medición anónima (medir.js): en qué pregunta están, si terminan y si desafían a alguien */
+const M=window.MEDIR,lugar=k=>{try{M&&M.lugar('reto:'+k)}catch(e){}},hito=k=>{try{M&&M.hito&&M.hito('reto:'+k)}catch(e){}};
+/* Un versículo y una pregunta para charlar por cada día de la semana, tomados de Rumbo al arca. */
+const V=[['Lámpara es a mis pies tu palabra, y lumbrera a mi camino.','Salmos 119:105','¿Cuándo nos ayudó algo que leímos en la Biblia?'],['…pero yo y mi casa serviremos a Jehová.','Josué 24:15','¿Cómo podemos servir a otros como familia?'],['Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.','Filipenses 4:19','¿Cuándo vimos a Dios darnos lo que necesitábamos?'],['Dios ama al dador alegre.','2 Corintios 9:7','¿Qué nos gustaría compartir esta semana?'],['Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo.','Efesios 4:32','¿A quién le podemos pedir perdón, o perdonar?'],['Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.','Mateo 6:33','¿Qué ponemos primero en casa?'],['He peleado la buena batalla, he acabado la carrera, he guardado la fe.','2 Timoteo 4:7','¿En qué queremos seguir firmes?']];
+
+/* ---------- qué preguntas tocan cada día: las mismas para todos, sin servidor ---------- */
+/* Empieza por las de chicos y sube. Los tamaños quedan fijos: agregar preguntas al banco no cambia los retos ya jugados. */
+const ORDEN=[0,0,1,1,3],TAM={0:140,1:128,3:124};
+const azar=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mezcla=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const libro=q=>q[5].split(';')[0].replace(/ \d.*$/,'').trim(),llano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const delata=(a,b)=>{const r=llano(a[2]).replace(/^(el|la|los|las|un|una|unos|unas|a|al|en|con) /,'');return r.length>3&&llano(b[1]).includes(r)};
+const choca=(q,ya)=>ya.some(x=>libro(x)===libro(q)||x[2]===q[2]||delata(x,q)||delata(q,x));
+const reto=n=>{const r=azar(2027),cola={0:[],1:[],3:[]},vis={0:[],1:[],3:[]};let hoy;for(let d=1;d<=n;d++){hoy=[];for(const l of ORDEN){if(!vis[l].length&&!cola[l].length)cola[l]=mezcla([...Array(TAM[l]).keys()],r);else if(cola[l].length<30){const u=vis[l],m=u.length>>1;cola[l].push(...mezcla(u.slice(0,m),r),...mezcla(u.slice(m),r));vis[l]=[]}let k=cola[l].findIndex(i=>!choca(Q[l][i],hoy));if(k<0)k=0;const z=cola[l].splice(k,1)[0];vis[l].push(z);hoy.push(Q[l][z])}}
+ const o=azar(n*7919);return hoy.map(q=>({q:q[1],ok:q[2],ex:q[4],ci:q[5],op:mezcla([q[2],...q[3]],o)}))};
+const INI=new Date(2026,11,31),hoyN=()=>{const a=new Date();return Math.max(1,Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-INI)/864e5)+1)};
+
+/* ---------- lo que se guarda en este aparato ---------- */
+const lee=()=>{try{const x=JSON.parse(localStorage['rumbo-reto']||'{}');return x&&typeof x==='object'?x:{}}catch(e){return{}}};
+const guarda=()=>{try{localStorage['rumbo-reto']=JSON.stringify({n:N,r:res,j:jug})}catch(e){}};
+let N=hoyN(),res=[],jug=[],preg,rival=null;
+{const m=/^#reta-([0-5])-(\d{1,5})$/.exec(location.hash);if(m&&+m[2]===N)rival=+m[1];const g=lee();jug=Array.isArray(g.j)?g.j.filter(Number.isInteger):[];if(g.n===N&&Array.isArray(g.r))res=g.r.slice(0,5).map(x=>x?1:0)}
+const bien=()=>res.reduce((a,b)=>a+b,0);
+const fecha=()=>new Date(2026,11,30+N).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const franjas=()=>document.querySelectorAll('.fj').forEach((f,i)=>f.setAttribute('class','fj'+(i<res.length?res[i]?' si':' er':'')));
+const cab=t=>{$('#num').textContent=t};
+
+const pregunta=()=>{const i=res.length,x=preg[i];lugar('p'+(i+1));cab('Reto del día '+N+' · '+(i+1)+' de 5');
+ p.className='';p.innerHTML=(i===0?(rival!==null?`<p class="reta">Te desafiaron con ${rival} de 5. ¿Podés superarlo?</p>`:`<p>5 preguntas, las mismas para todos.</p>`):'')+`<h1>${esc(x.q)}</h1><div class="ops">${x.op.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+ p.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>responde(+b.dataset.k));if(i)p.querySelector('.ops button').focus({preventScroll:true})};
+
+const responde=k=>{const i=res.length,x=preg[i],el=x.op[k],si=el===x.ok;res.push(si?1:0);try{M&&M.pregunta(x.q,si?'b':'m')}catch(e){}if(res.length===5&&!jug.includes(N))jug.push(N);guarda();franjas();
+ p.innerHTML=`<h1>${esc(x.q)}</h1><div class="ops"><button class="si" disabled>${esc(x.ok)}<span>${si?'¡Bien!':'Era esta'}</span></button>${si?'':`<button class="er" disabled>${esc(el)}<span>Elegiste esta</span></button>`}</div><p class="exp">${esc(x.ex)} <span class="cita">${esc(x.ci)}</span></p><button class="pri" id="sig">${res.length<5?'Siguiente':'Ver cómo te fue'}</button>`;
+ $('#sig').onclick=()=>{res.length<5?pregunta():final();scrollTo(0,0)};$('#sig').focus({preventScroll:true})};
+
+/* El enlace de WhatsApp rompe los cuadritos de colores: van solo al compartir con el menú del celular o al copiar. */
+const mensaje=c=>`Reto del día ${N}, Rumbo al arca\nAcerté ${bien()} de 5${c?'  '+res.map(r=>r?'🟩':'⬜').join(''):''}\n¿Cuántas sabés vos? Son 5 preguntas de la Biblia, gratis:`;
+const desafia=()=>{hito('desafio');COMPARTIR.abrir('reto',{h:`#reta-${bien()}-${N}`,x:mensaje(1),w:mensaje()})};
+const final=()=>{lugar('fin');hito('fin');const b=bien(),v=V[(N-1)%7],d=jug.length;cab('Reto del día '+N);p.className='fin';
+ const t=b===5?'¡Arcoíris completo!':b===4?'¡Casi completo!':b===3?'¡Muy bien!':'Hoy aprendiste algo nuevo';
+ p.innerHTML=`<h1>${t}</h1><p class="pun">${b} de 5</p>${rival!==null?`<p class="reta">${b>rival?`Superaste a quien te desafió, que hizo ${rival}.`:b===rival?'Empataste con quien te desafió.':`Quien te desafió hizo ${rival}. Mañana hay revancha.`}</p>`:''}<button class="pri" id="wa">Desafiar a alguien</button><a class="b lin" href="../arca/">Jugar en familia</a><div class="cha"><h2>${esc(v[2])}</h2><p>“${esc(v[0])}” <b>${esc(v[1])}</b></p></div><p>${fecha()[0].toUpperCase()+fecha().slice(1)}. ${d===1?'Es tu primer reto. ':`Ya jugaste ${d} retos. `}Mañana hay otro.</p><details><summary>Ver las respuestas de hoy</summary><ol>${preg.map(x=>`<li>${esc(x.q)} <b>${esc(x.ok)}.</b> <span class="cita">${esc(x.ci)}</span></li>`).join('')}</ol></details>`;
+$('#wa').onclick=desafia;$('#wa').focus({preventScroll:true})};
+
+/* flechas del control remoto y del teclado */
+addEventListener('keydown',e=>{if(document.querySelector('.cpt'))return;const s={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!s)return;const b=[...document.querySelectorAll('main button:not(:disabled),main a')].filter(x=>x.offsetParent);if(!b.length)return;e.preventDefault();const i=b.indexOf(document.activeElement);b[i<0?Math.max(0,b.findIndex(x=>p.contains(x))):Math.min(b.length-1,Math.max(0,i+s))].focus()});
+
+
+const abre=()=>{preg=reto(N);franjas();res.length<5?pregunta():final()};
+window.RETO=reto;abre();
+/* si quedó abierto hasta el otro día, o llega otro desafío, empieza de nuevo */
+const mira=()=>{if(document.visibilityState!=='hidden'&&hoyN()!==N)location.reload()};document.addEventListener('visibilitychange',mira);addEventListener('pageshow',mira);addEventListener('hashchange',()=>location.reload());
+if('serviceWorker' in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

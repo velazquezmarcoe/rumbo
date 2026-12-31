@@ -6,12 +6,12 @@ const crear=()=>{
  const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const cod=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return[...a].map(x=>'0123456789abcdefghijklmnopqrstuv'[x&31]).join('')};
  const ua=navigator.userAgent,disp=/\bTV\b|BRAVIA|AFT[A-Z]|GoogleTV|SmartTV|SMART-TV|Tizen|Web0S|CrKey/i.test(ua)?'tv':/iPad|Tablet/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1||/Android/.test(ua)&&!/Mobile/.test(ua)?'tab':/Mobi|iPhone|Android/i.test(ua)?'cel':'pc';
- let VER={"viaje":"2.3","arca":"2.3"},en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
+ let VER={"reto":"1.0","arca":"2.4","viaje":"2.3"},en='web:inicio',S=null,cels=0,ant=Date.now(),toque=ant,ver=document.visibilityState!=='hidden',cola=null;
  /* no se cuentan los navegadores manejados por programas */
  const robot=!!navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot\b|crawl|spider/i.test(ua);
  const mide=()=>!!PANEL&&!self.PRUEBA&&!robot&&!get('rumbo-nomedir',0)&&!navigator.globalPrivacyControl;
  /* sin tocar nada, el tiempo se corta al minuto en las pantallas de elegir y a los diez donde se lee, se charla o se ora */
- const quieto=()=>/^(web:inicio|arca:(inicio|jugadores|temas)|viaje:(bienvenida|mapa))$/.test(en)?6e4:6e5;
+ const quieto=()=>/^(web:inicio|arca:(inicio|jugadores|temas)|viaje:(bienvenida|mapa)|reto:p1)$/.test(en)?6e4:6e5;
  const yo=()=>{let u=get('rumbo-id','');if(!/^[a-z0-9]{20}$/.test(u)){u=cod();put('rumbo-id',u)}return u};
  /* una sesión sigue si vuelven antes de media hora, también al pasar de un juego al otro */
  const ses=()=>{const n=Date.now();if(!S)S=get('rumbo-ses',null);if(!S||!S.l||!(n-S.ult<18e5)||S.ult>n+6e4){if(S&&S.l&&S.f)put('rumbo-pend',get('rumbo-pend',[]).concat(S).slice(-20));S={s:cod(),ini:n,ult:n,seg:0,l:{},c:[],f:1}}return S};
@@ -24,7 +24,7 @@ const crear=()=>{
  /* un error se guarda sin lo que esté entre comillas ni los nombres que haya en el aparato */
  const nombres=()=>{const L=[];try{const v=get('rumbo',{}),j=get('arca-partida',{});L.push(...(v.fam||[]),...Object.values(v.inv||{}).flat(),...(j.pl||[]).map(p=>p.n),...(j.sup||[]).map(p=>p.n))}catch(e){}return L.filter(x=>typeof x==='string'&&x.length>1)};
  const limpia=t=>{let x=String(t||'').replace(/^Uncaught (Error: )?/,'').replace(/[\u0000-\u001f]/g,' ').replace(/"[^"]*"?|“[^”]*”?|`[^`]*`?/g,'…').replace(/'([^']*)'/g,(m,a)=>/^[\w$.:/-]{1,30}$/.test(a)?m:'…').replace(/https?:\/\/\S+/g,u=>u.replace(/[?#].*/,'').split('/').slice(-2).join('/'));for(const n of nombres())x=x.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'…');return x.trim().slice(0,160)};
- const donde=()=>en!=='web:inicio'?en:/\/arca\//.test(location.pathname)?'arca:inicio':/\/viaje\//.test(location.pathname)?'viaje:bienvenida':en;
+ const donde=()=>en!=='web:inicio'?en:/\/arca\//.test(location.pathname)?'arca:inicio':/\/reto\//.test(location.pathname)?'reto:p1':/\/viaje\//.test(location.pathname)?'viaje:bienvenida':en;
  const error=t=>{try{if(!mide())return;const x=limpia(t),s=ses(),L=s.er=s.er||[],l=donde(),y=L.find(e=>e[0]===x);if(!x)return;if(y)y[3]++;else if(L.length<5)L.push([x,l,VER[l.split(':')[0]]||'',1]);else return;s.f=1;put('rumbo-ses',s)}catch(e){}};
  const salud=s=>{const h={};APPS.forEach(a=>{const r=s.r&&s.r[a],ab=s.ab&&s.ab[0]===a?s.ab[1]:null;if(ab||r||Object.keys(s.l).some(k=>k.split(':')[0]===a))h[a]=[VER[a],ab,r&&r[1].length?r[1][Math.min(r[1].length-1,Math.floor(r[0]/50))]:null]});return h};
  /* respuestas de la trivia: solo totales por pregunta, reconocida por su texto. Van solas, sin el código del aparato ni el de la sesión */
@@ -44,7 +44,9 @@ const crear=()=>{
  const vista=()=>{if(document.visibilityState==='hidden'){tapada=true;paso();ver=false;manda();totales()}else{ver=true;ant=Date.now();toca();buzon()}};
  if(PANEL){document.addEventListener('visibilitychange',vista);addEventListener('pagehide',()=>{if(ver){paso();ver=false;manda()}});addEventListener('pageshow',()=>{ver=document.visibilityState!=='hidden'});addEventListener('online',()=>{buzon();manda();totales()});
   setInterval(paso,5000);setInterval(manda,45000);setInterval(totales,70000);setTimeout(()=>{if(mide())ses();manda();buzon();totales()},1200)}
- return{ver:VER,disp,toca,celus(n){if(n===cels)return;paso();cels=n},lugar(k){try{const a=k.split(':')[0];if(!abierto&&APPS.includes(a)){abierto=1;requestAnimationFrame(()=>setTimeout(()=>abre(a),0))}}catch(e){}if(k===en)return;paso();en=k},responde,error,pregunta,borrador:{m:0,txt:'',pub:0,firma:''},
+ return{ver:VER,disp,toca,celus(n){if(n===cels)return;paso();cels=n},lugar(k){try{const a=k.split(':')[0];if(!abierto&&APPS.includes(a)){abierto=1;requestAnimationFrame(()=>setTimeout(()=>abre(a),0))}}catch(e){}if(k===en)return;paso();en=k},
+  /* algo que pasó, aunque la pantalla dure menos de un segundo */
+  hito(k){if(!mide())return;const s=ses();s.l[k]=Math.max(1,s.l[k]||0);if(!s.c.includes(k))s.c.push(k);s.f=1;put('rumbo-ses',s)},responde,error,pregunta,borrador:{m:0,txt:'',pub:0,firma:''},
   escribe(o){const c={id:cod(),en,disp,...o,t:Date.now()};put('rumbo-buzon',get('rumbo-buzon',[]).concat(c).slice(-20));const L=()=>get('rumbo-buzon',[]).some(x=>x.id===c.id);return Promise.race([buzon().then(()=>L()?buzon():1),new Promise(s=>setTimeout(s,7000))]).then(()=>!L())},
   medir(v){if(v===undefined)return!get('rumbo-nomedir',0);put('rumbo-nomedir',v?0:1);if(!v)try{['rumbo-id','rumbo-ses','rumbo-pend','rumbo-preg'].forEach(k=>localStorage.removeItem(k));S=null}catch(e){}}}};
 /* la trivia abierta adentro del viaje usa la misma cuenta */
