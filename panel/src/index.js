@@ -163,13 +163,13 @@ async function datos(dias, app, db) {
     ];
   }));
   const luz = K.map((k, i) => {
-    const [h, a, p, v, w, van, solo, via, sa, er] = A.slice(i * 10, i * 10 + 10).map(x => x.results), H = suma(h), V = [v[0].v, v[0].t], sal = salud(sa.filter(x => x.ult >= hoy - 6 * DIA));
+    const [h, a, p, v, w, van, solo, via, sa, er] = A.slice(i * 10, i * 10 + 10).map(x => x.results), H = suma(h), V = [v[0].v, v[0].t], act = (VERSIONES.find(x => x.app === k) || {}).v, sal = salud(sa.filter(x => x.ult >= hoy - 6 * DIA), act);
     // antes y después de cada actualización, con los últimos 30 días
     const ver = [...new Set(sa.map(x => x.v))].sort((x, y) => { const p = x.split('.'), q = y.split('.'); return q[0] - p[0] || q[1] - p[1] || (q[2] || 0) - (p[2] || 0); }).slice(0, 6).map(v => ({v, s: salud(sa.filter(x => x.v === v))}));
     // un mismo error se junta, venga del aparato que venga
     const M = new Map();
     for (const e of er) { const m = M.get(e.x) || {x: e.x, n: 0, t: 0, l: {}, v: {}, d: {}}; m.n += e.n; m.t = Math.max(m.t, e.t); m.l[e.l] = (m.l[e.l] || 0) + e.n; if (e.v) m.v[e.v] = 1; (m.d[e.disp] = m.d[e.disp] || {})[e.u] = 1; M.set(e.x, m); }
-    const fal = [...M.values()].map(m => ({...m, v: Object.keys(m.v), d: Object.fromEntries(Object.entries(m.d).map(([k, u]) => [k, Object.keys(u).length])), l: Object.entries(m.l).sort((x, y) => y[1] - x[1]).map(x => x[0]).slice(0, 3)})).sort((x, y) => y.n - x.n).slice(0, 12);
+    const fal = [...M.values()].map(m => ({...m, ya: !!act && !m.v[act], v: Object.keys(m.v), d: Object.fromEntries(Object.entries(m.d).map(([k, u]) => [k, Object.keys(u).length])), l: Object.entries(m.l).sort((x, y) => y[1] - x[1]).map(x => x[0]).slice(0, 3)})).sort((x, y) => y.n - x.n).slice(0, 12);
     return {k, h: H, vh: V, sal, ver, fal, luces: luces(APPS[k], H, suma(a), V, [w[0].v, w[0].t], sal), pasos: suma(p), van, solo: solo[0].n, via};
   });
   const r = R.map(x => x.results);
