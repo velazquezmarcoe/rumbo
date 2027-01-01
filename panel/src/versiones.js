@@ -1,6 +1,9 @@
 // Historial de versiones, de la más nueva a la más vieja. app: una de apps.js, o 'panel'.
 export const VERSIONES = [
-  {app: 'llena', v: '1.0', f: '2026-12-31', t: 'Llená el arca', c: ['Juego nuevo de un minuto: 10 pistas sobre animales de la Biblia. Cada acierto sube un animal al arca y muestra la cita.', 'Es el mismo juego que se ve en el reel. Se puede jugar con reloj o sin reloj, y desafiar a alguien.', 'La portada lo muestra primero.']},
+  {app: 'arca', v: '2.6', f: '2026-12-31', t: 'Botón Juegos', c: ['El botón «Juegos» vuelve al menú principal desde el inicio y al terminar.', 'El Reto del día y Rumbo y Propósito ya no están en el inicio ni en «Más opciones»: están en el menú principal.']},
+  {app: 'viaje', v: '2.5', f: '2026-12-31', t: 'Botón Juegos', c: ['El botón «Juegos» vuelve al menú principal desde la bienvenida y el mapa.', 'En el celular parado, «Jugar con el celular» pasó a «Más»: no entraba en la barra.']},
+  {app: 'reto', v: '1.2', f: '2026-12-31', t: 'Botón Juegos', c: ['El botón «Juegos» vuelve al menú principal en cualquier momento.']},
+  {app: 'llena', v: '1.0', f: '2026-12-31', t: 'Llená el arca', c: ['Juego nuevo de un minuto: 10 pistas sobre animales de la Biblia. Cada acierto sube un animal al arca y muestra la cita.', 'Es el mismo juego que se ve en el reel. Se puede jugar con reloj o sin reloj, y desafiar a alguien.', 'El menú de juegos lo muestra primero.']},
   {app: 'panel', v: '3.4', f: '2026-12-31', t: 'Llená el arca', c: ['El juego nuevo tiene su propia sección.']},
   {app: 'arca', v: '2.5', f: '2026-12-31', t: 'Inicio sin opciones parecidas', c: ['Con una partida empezada, el primer botón dice «Continuar» y los otros dicen que empiezan algo nuevo: «Elegir otro tema» o «Empezar otra carrera».']},
   {app: 'reto', v: '1.1', f: '2026-12-31', t: 'Jonás, igual que en el reel', c: ['El 2 de enero, la primera pregunta muestra las mismas opciones que el reel de Jonás: ballena, gran pez, tiburón y cocodrilo.']},
