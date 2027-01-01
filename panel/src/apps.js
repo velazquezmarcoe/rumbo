@@ -7,6 +7,7 @@ export const APPS = {
     textos: {empiezan: 'Empiezan a jugar', noEmpiezan: 'Abren, pero no empiezan a jugar', pEmpiezan: 'abrieron la app y no llegaron a jugar.', noTerminan: 'Empiezan, pero no terminan la partida', pTerminan: 'empezaron a jugar y no terminaron ninguna partida.'},
     lugares: {
       inicio: 'Inicio', jugadores: 'Elegir jugadores', temas: 'Elegir tema', carrera: 'Carrera al arca', dinamica: 'Dinámicas de grupo', final: 'Resultados',
+      'desde-noe': 'Entraron por el reel de Noé', 'desde-jonas': 'Entraron por el reel de Jonás', 'desde-reyes': 'Entraron por el reel de los Reyes', 'desde-sanson': 'Entraron por el reel de Sansón', 'desde-ya': 'Entraron por el enlace para jugar ya',
       't-todo': 'Todo mezclado', 't-per': 'Personajes', 't-lib': 'Libros', 't-per-t': 'Todos los personajes', 't-per-a': 'De Adán a Moisés', 't-per-r': 'Jueces, reyes y profetas', 't-per-m': 'Mujeres de la Biblia', 't-per-j': 'Jesús y sus discípulos',
       't-lib-t': 'Toda la Biblia', 't-lib-a': 'Antiguo Testamento', 't-lib-n': 'Nuevo Testamento', 't-lib-l': 'Pentateuco', 't-lib-h': 'Libros históricos', 't-lib-s': 'Poéticos y de sabiduría', 't-lib-p': 'Profetas', 't-lib-e': 'Evangelios', 't-lib-c': 'Hechos y cartas',
       't-ani': 'Animales', 't-mil': 'Milagros', 't-par': 'Parábolas', 't-fra': '¿Quién lo dijo?', 't-lug': 'Lugares', 't-num': 'Números'
